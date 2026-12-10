@@ -1,5 +1,4 @@
 package com.example.savvr
-
 private val HELP = """
 Commands:
 boards                    list boards and sections
@@ -84,9 +83,11 @@ class Commands(private val dao: SavvrDao) {
         val itemsText = list(dao.itemsInSection(s.id), "  Empty.")
         blocks.add("${s.name}\n$itemsText")
     }
-    return blocks.joinToString("\n\n")
-    
-
-    private fun list(items: List<Item>, empty: String): String =
-        if (items.isEmpty()) empty else items.joinToString("\n") { previewOf(it) }
+        return blocks.joinToString("\n\n")
 }
+
+private fun list(items: List<Item>, empty: String): String =
+    if (items.isEmpty()) empty else items.joinToString("\n") { previewOf(it) }
+    }
+ 
+    
