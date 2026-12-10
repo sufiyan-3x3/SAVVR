@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Savvr wordmark, from savvr-wordmark-small.svg. Geometry identical; offsets applied to coordinates. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="560dp"
+    android:height="160dp"
+    android:viewportWidth="560"
+    android:viewportHeight="160">
+    <!-- S -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="24"
+        android:pathData="M101,48 C95,36 83,32 69,32 C51,32 39,40 39,54 C39,68 51,74 69,80 C87,86 101,92 101,106 C101,120 87,128 69,128 C53,128 41,122 35,110" />
+    <!-- A as save bookmark -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M133,20 H203 V140 L168,108 L133,140 Z" />
+    <!-- V -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M223,20 H251 L273,98 L295,20 H323 L287,140 H259 Z" />
+    <!-- V -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M333,20 H361 L383,98 L405,20 H433 L397,140 H369 Z" />
+    <!-- R -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M453,20 H499 C521,20 533,34 533,56 C533,72 525,82 513,86 L537,140 H509 L489,92 H479 V140 H453 Z M479,42 V70 H497 C505,70 507,64 507,56 C507,48 505,42 497,42 Z" />
+</vector>
