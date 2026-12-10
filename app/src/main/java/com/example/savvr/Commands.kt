@@ -1,4 +1,5 @@
 package com.example.savvr
+
 private val HELP = """
 Commands:
 boards                    list boards and sections
@@ -34,18 +35,18 @@ class Commands(private val dao: SavvrDao) {
     private suspend fun boardsOverview(): String {
         val boards = dao.boards()
         if (boards.isEmpty()) return "No boards yet. Try: new board travel"
-            val parts = mutableListOf<String>()
-    for (b in boards) {
-        val secs = dao.sections(b.id)
-        if (secs.isEmpty()) {
-            parts.add(b.name)
-        } else {
-            val secLines = secs.joinToString("\n") { "  • ${it.name}" }
-            parts.add("${b.name}\n$secLines")
+        val parts = mutableListOf<String>()
+        for (b in boards) {
+            val secs = dao.sections(b.id)
+            if (secs.isEmpty()) {
+                parts.add(b.name)
+            } else {
+                val secLines = secs.joinToString("\n") { "  • ${it.name}" }
+                parts.add("${b.name}\n$secLines")
+            }
         }
+        return parts.joinToString("\n\n")
     }
-    return parts.joinToString("\n\n")
-    
 
     private suspend fun newBoard(name: String): String {
         if (name.isBlank()) return "Usage: new board <name>"
@@ -78,13 +79,14 @@ class Commands(private val dao: SavvrDao) {
         }
         val secs = dao.sections(board.id)
         if (secs.isEmpty()) return "${board.name} has no sections yet."
-            val blocks = mutableListOf<String>()
-    for (s in secs) {
-        val itemsText = list(dao.itemsInSection(s.id), "  Empty.")
-        blocks.add("${s.name}\n$itemsText")
-    }
+        val blocks = mutableListOf<String>()
+        for (s in secs) {
+            val itemsText = list(dao.itemsInSection(s.id), "  Empty.")
+            blocks.add("${s.name}\n$itemsText")
+        }
         return blocks.joinToString("\n\n")
-}
+    }
 
-private fun list(items: List<Item>, empty: String): String =
-    if (items.isEmpty()) empty else items.joinToString("\n") { previewOf(it) }
+    private fun list(items: List<Item>, empty: String): String =
+        if (items.isEmpty()) empty else items.joinToString("\n") { previewOf(it) }
+}
