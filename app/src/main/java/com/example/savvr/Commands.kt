@@ -88,6 +88,3 @@ class Commands(private val dao: SavvrDao) {
 
 private fun list(items: List<Item>, empty: String): String =
     if (items.isEmpty()) empty else items.joinToString("\n") { previewOf(it) }
-    }
- 
-    
