@@ -35,12 +35,18 @@ class Commands(private val dao: SavvrDao) {
     private suspend fun boardsOverview(): String {
         val boards = dao.boards()
         if (boards.isEmpty()) return "No boards yet. Try: new board travel"
-        return boards.joinToString("\n\n") { b ->
-            val secs = dao.sections(b.id)
-            if (secs.isEmpty()) b.name
-            else b.name + "\n" + secs.joinToString("\n") { "  " + it.name }
+            val parts = mutableListOf<String>()
+    for (b in boards) {
+        val secs = dao.sections(b.id)
+        if (secs.isEmpty()) {
+            parts.add(b.name)
+        } else {
+            val secLines = secs.joinToString("\n") { "  • ${it.name}" }
+            parts.add("${b.name}\n$secLines")
         }
     }
+    return parts.joinToString("\n\n")
+    
 
     private suspend fun newBoard(name: String): String {
         if (name.isBlank()) return "Usage: new board <name>"
@@ -73,10 +79,13 @@ class Commands(private val dao: SavvrDao) {
         }
         val secs = dao.sections(board.id)
         if (secs.isEmpty()) return "${board.name} has no sections yet."
-        return secs.joinToString("\n\n") { s ->
-            s.name + "\n" + list(dao.itemsInSection(s.id), "  Empty.")
-        }
+            val blocks = mutableListOf<String>()
+    for (s in secs) {
+        val itemsText = list(dao.itemsInSection(s.id), "  Empty.")
+        blocks.add("${s.name}\n$itemsText")
     }
+    return blocks.joinToString("\n\n")
+    
 
     private fun list(items: List<Item>, empty: String): String =
         if (items.isEmpty()) empty else items.joinToString("\n") { previewOf(it) }
